@@ -3,112 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Chatbox - Groq 2026</title>
+    <title>AI Chatbox - Rafi Edition</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { 
-            font-family: 'Segoe UI', sans-serif; 
-            background-color: #0f0f10; 
-            color: #e3e3e3; 
-            display: flex; 
-            flex-direction: column; 
-            height: 100vh; 
-        }
-        header {
-            background-color: #1e1f20;
-            padding: 15px;
-            text-align: center;
-            font-weight: bold;
-            color: #f7a809;
-            border-bottom: 1px solid #333;
-            font-size: 1.2rem;
-        }
-        #chat-box { 
-            flex: 1; 
-            padding: 20px; 
-            overflow-y: auto; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 15px; 
-        }
-        .msg { 
-            padding: 12px 16px; 
-            border-radius: 18px; 
-            max-width: 85%; 
-            font-size: 15px;
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-        .user { 
-            background-color: #f7a809; 
-            color: #000;
-            align-self: flex-end; 
-            border-bottom-right-radius: 4px;
-        }
-        .bot { 
-            background-color: #2b2c2f; 
-            align-self: flex-start; 
-            border-bottom-left-radius: 4px;
-        }
-        .error-msg {
-            background-color: #442726;
-            color: #ff8080;
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 13px;
-            margin: 10px 0;
-            border: 1px solid red;
-        }
-        #input-area { 
-            display: flex; 
-            padding: 15px; 
-            background-color: #1e1f20; 
-            gap: 10px;
-            border-top: 1px solid #333;
-        }
-        input { 
-            flex: 1; 
-            padding: 12px 20px; 
-            border: 1px solid #444; 
-            border-radius: 25px; 
-            background-color: #131314; 
-            color: white; 
-            outline: none;
-        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #131314; color: #e3e3e3; display: flex; flex-direction: column; height: 100vh; }
+        header { background-color: #1e1f20; padding: 15px; text-align: center; font-weight: bold; color: #f7a809; border-bottom: 1px solid #333; letter-spacing: 1px; }
+        #chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .msg { padding: 12px 16px; border-radius: 18px; max-width: 85%; font-size: 15px; line-height: 1.4; }
+        .user { background-color: #f7a809; color: black; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .bot { background-color: #2b2c2f; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .error { background-color: #442726; color: #ff8080; align-self: center; font-size: 12px; border: 1px solid #662222; text-align: center; }
+        #input-area { display: flex; padding: 15px; background-color: #1e1f20; gap: 10px; border-top: 1px solid #333; }
+        input { flex: 1; padding: 12px 20px; border: 1px solid #444; border-radius: 25px; background-color: #131314; color: white; outline: none; }
         input:focus { border-color: #f7a809; }
-        button { 
-            width: 48px;
-            height: 48px;
-            border: none; 
-            border-radius: 50%; 
-            background-color: #f7a809; 
-            color: black; 
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.2s;
-        }
-        button:active { transform: scale(0.9); }
+        button { width: 45px; height: 45px; border: none; border-radius: 50%; background-color: #f7a809; color: black; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     </style>
 </head>
 <body>
 
-    <header>Groq AI Assistant</header>
+    <header>RAFI AI ASSISTANT</header>
     
     <div id="chat-box">
-        <div class="msg bot">Berhasil terhubung! Saya menggunakan model <b>Llama 3.3 (2026 Edition)</b> via Groq. Mau tanya apa hari ini?</div>
+        <div class="msg bot">Halo <b>Rafi</b>! Maaf tadi sempat error karena model lama dipensiunkan. Sekarang saya sudah pakai <b>Llama 3.1</b>. Coba tanya lagi deh!</div>
     </div>
     
     <div id="input-area">
-        <input type="text" id="userInput" placeholder="Tulis pesan..." autocomplete="off">
+        <input type="text" id="userInput" placeholder="Ketik pesan..." autocomplete="off">
         <button onclick="send()">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
         </button>
     </div>
 
 <script>
-    // Konfigurasi API
+    // API KEY tetap sama
     const API_KEY = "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";
     const API_URL = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -117,13 +44,11 @@
         const msg = input.value.trim();
         if (!msg) return;
 
-        // Tampilkan pesan user
         addBubble(msg, "user");
         input.value = "";
 
-        // Tampilkan loading
         const loadId = "L" + Date.now();
-        addBubble("Berpikir...", "bot", loadId);
+        addBubble("Sedang berpikir...", "bot", loadId);
 
         try {
             const response = await fetch(API_URL, {
@@ -133,30 +58,28 @@
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    "messages": [{"role": "user", "content": msg}],
-                    "model": "llama-3.3-70b-versatile", // Model terbaru 2026
-                    "temperature": 0.7,
-                    "max_tokens": 1024
+                    "messages": [
+                        {"role": "system", "content": "Nama pengguna adalah Rafi."},
+                        {"role": "user", "content": msg}
+                    ],
+                    // MODEL TERBARU: llama-3.1-8b-instant
+                    "model": "llama-3.1-8b-instant",
+                    "temperature": 0.7
                 })
             });
 
             const data = await response.json();
             const loader = document.getElementById(loadId);
 
-            if (!response.ok) {
-                // Tangani error spesifik dari Groq
-                const errorInfo = data.error?.message || "Terjadi kendala pada server.";
-                loader.innerHTML = `<div class="error-msg"><b>Error:</b> ${errorInfo}</div>`;
-                return;
-            }
+            if (!response.ok) throw new Error(data.error?.message || "Gagal koneksi");
 
-            // Tampilkan jawaban AI
             const reply = data.choices[0].message.content;
             loader.innerText = reply;
 
         } catch (err) {
             const loader = document.getElementById(loadId);
-            loader.innerHTML = `<div class="error-msg"><b>Koneksi Gagal:</b> Pastikan internet aktif.</div>`;
+            loader.innerText = "Error: " + err.message;
+            loader.classList.add("error");
         }
     }
 
@@ -167,12 +90,9 @@
         if (id) div.id = id;
         div.innerText = text;
         box.appendChild(div);
-        
-        // Auto scroll ke bawah
-        box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+        box.scrollTop = box.scrollHeight;
     }
 
-    // Fungsi tekan Enter untuk kirim
     document.getElementById("userInput").addEventListener("keypress", (e) => {
         if (e.key === "Enter") send();
     });
